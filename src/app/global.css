@@ -1,0 +1,8 @@
+:root { color-scheme: dark; --ground: #26252c; --raised: #35333d; --sunken: #1d1c22; --line: #57525e; --text: #f3ebe6; --soft: #cfc5c8; --accent: #ecd9cf; --edge: #8a8290; --focus: #9fd0cf; --title: Marcellus, Georgia, serif; }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.5 'Hanken Grotesk', system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

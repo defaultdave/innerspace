@@ -17,3 +17,6 @@ Append only. Newest at the bottom.
 | 2026-12-31 | The repository is public | Dave | "public is fine". Required checks are free on public repositories |
 | 2026-12-31 | The Vercel project `innerspace-vr` is off limits | Dave | It holds a separate build of the same spec, made with ChatGPT |
 | 2026-12-31 | Our Vercel project will be named `innerspace-claude` | PM, can be changed | Keeps the two builds easy to tell apart |
+| 2026-12-31 | Design signed off: lobby B and the low tray | Dave | |
+| 2026-12-31 | No GitHub issues. Build a working demo straight away | Dave | "Just go for it" |
+| 2026-12-31 | The in-VR tray is hand-made from flat panels, not a UI library | Built during the demo | Few controls, no extra dependency |
