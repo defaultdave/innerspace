@@ -36,7 +36,7 @@ gh repo edit defaultdave/innerspace --enable-squash-merge --enable-merge-commit=
 
 **4. Protect `main`.** Do this after `scaffold` merges, because a required check that has never run blocks every pull request. In the repository's Settings, Rules: require a pull request, require the CI check, block force pushes and deletion.
 
-**5. Host.** In Vercel, import `defaultdave/innerspace` after `scaffold` merges, with the Vite preset. Leave Web Analytics and Speed Insights off, because the spec forbids telemetry. Then check whether preview addresses ask for a Vercel sign-in; if they do, test on the headset over the cable or on the production address.
+**5. Host.** In Vercel, import `defaultdave/innerspace` as a **new** project named `innerspace-claude` after `scaffold` merges, with the Vite preset. The existing Vercel project `innerspace-vr` is a separate build of the same spec: never deploy to it, link to it, rename it or change its settings. Before any Vercel command, check that `.vercel/project.json` does not point at it. Leave Web Analytics and Speed Insights off, because the spec forbids telemetry. Then check whether preview addresses ask for a Vercel sign-in; if they do, test on the headset over the cable or on the production address.
 
 **6. Headset.** Update the Quest 2 and its browser. Turn on developer mode for it in the Meta Horizon phone app, connect it by USB, and accept the prompt inside the headset. `adb` is already on the Mac.
 
@@ -69,7 +69,7 @@ Serve anything on that port, open `http://localhost:5173` in the Quest browser, 
 |---|---|---|---|---|
 | Local | `http://localhost:5173`, also from the headset over USB | none | Dave | [ ] |
 | Preview | One per pull request, from Vercel | the branch | May need a Vercel sign-in | [ ] |
-| Production | Vercel address for the project | `main` | Anyone | [ ] |
+| Production | Vercel address for `innerspace-claude`, never `innerspace-vr` | `main` | Anyone | [ ] |
 
 ## Repository rules
 

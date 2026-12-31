@@ -55,7 +55,8 @@ If `xr-spike` says stop, nothing after it starts until Dave decides what to do.
 - No analytics, telemetry or network calls beyond the app's own files.
 - No therapeutic or medical claims in the app, the README or the repository description.
 - Never show a builder the files in `docs/plan/scenarios/`.
-- Never share the plan or code with an agent doing the spec's section 10 comparison.
+- Never share the plan or code with an agent doing the spec's section 10 comparison, and never open or use that agent's code or demo as input here.
+- The Vercel project `innerspace-vr` is the other build. Never deploy to it, link to it or change it. Ours is `innerspace-claude`.
 
 ## Settled decisions
 `docs/plan/DECISIONS.md`

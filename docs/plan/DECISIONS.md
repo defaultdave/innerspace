@@ -15,3 +15,5 @@ Append only. Newest at the bottom.
 | 2026-12-31 | First world: The Cosmos | Dave | Needs the least geometry |
 | 2026-12-31 | No automated merge setup. Dave merges each pull request once its checks pass | Dave | Too much setup for a weekend. A departure from `plan-project`, which adds a `merge-desk` unit |
 | 2026-12-31 | The repository is public | Dave | "public is fine". Required checks are free on public repositories |
+| 2026-12-31 | The Vercel project `innerspace-vr` is off limits | Dave | It holds a separate build of the same spec, made with ChatGPT |
+| 2026-12-31 | Our Vercel project will be named `innerspace-claude` | PM, can be changed | Keeps the two builds easy to tell apart |

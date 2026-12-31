@@ -11,6 +11,7 @@ Anyone can open InnerSpace from a public address, and it works from the headset 
 - [ ] The public address serves the build from `main` over HTTPS
 - [ ] Dave has opened it on the Quest 2 with the cable unplugged, entered VR and finished a session
 - [ ] The host allows only the app's own files to load, and no analytics are switched on
+- [ ] The Vercel project is `innerspace-claude`, and `innerspace-vr` has not been touched
 - [ ] Rolling back to the previous version has been tried once, or its command is written down
 
 ## Scope
@@ -20,6 +21,7 @@ SCOPE MANIFEST:
   IN SCOPE:
     - Production settings and the first public check
   OUT OF SCOPE:
+    - The Vercel project `innerspace-vr`, which is a separate build
     - A custom domain
     - Any store listing
     - docs/spec, docs/plan (unless listed below)

@@ -11,7 +11,7 @@ Project copy for InnerSpace, filled by `plan-project` on 2026-12-31. `senior` an
 | TypeScript | 6.0.3, strict. typescript-eslint 8.79 accepts TypeScript below 6.1, so not the current 7.1 |
 | Package manager (SET-14, SET-16) | pnpm, pinned with `packageManager` |
 | Node version (`engines`) | 24. Vitest 5.1 accepts 22.12+, 24 or 26+, and not the 25.2.1 now on the Mac |
-| Hosting and deploy target | A static HTTPS host, chosen in preflight |
+| Hosting and deploy target | Vercel, as a new project named `innerspace-claude`. Never `innerspace-vr`, which is a separate build |
 | Backend contract (REST, GraphQL, RPC) and who owns it | None |
 | Web only, or web and mobile | Web only: Quest browser, desktop and mobile browsers |
 | Analytics, monitoring, and feature-flag vendors (each gets a wrapper, ARCH-8) | None. The spec forbids telemetry |
