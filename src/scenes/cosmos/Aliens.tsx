@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { CanvasTexture, Matrix4, Quaternion, SphereGeometry, SRGBColorSpace, Vector3, type BufferGeometry, type Group, type InstancedMesh, type SpriteMaterial } from 'three'
+import { Matrix4, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Group, type InstancedMesh } from 'three'
 import type { SceneClock } from '../contract'
 import { Creature, placeAlong, sculpt, type Mood, type Part, type Spot } from '../creatures'
-import { layered, shape, useResource } from '../shared'
+import { layered, mix, shape, useResource } from '../shared'
 import type { Trail } from '../trail'
 
 const INK = '#1d1a33', SHINE = '#ffffff', BLUSH = '#eba3b0'
@@ -48,36 +48,16 @@ const SHOULDER: Record<Kind, readonly [number, number, number]> = { bean: [0.3, 
 const SIZE: Record<Kind, number> = { bean: 1.1, stalk: 1, puff: 1.05 }
 const TALL: Record<Kind, number> = { bean: 1.45, stalk: 1.75, puff: 1 }
 
-/** Rises from behind its stone, tilts its head, waves, and settles back down once you have gone by. */
-const poseAs = (kind: Kind) => (g: Group, { hello, t, lookAt }: Mood): void => {
-  const [who, bubble] = g.children, arm = who?.children[1]
-  if (!who || !arm || !bubble) return
-  who.position.y = -TALL[kind] * (1 - hello) + Math.sin(t * 1.3) * 0.025 * hello
-  who.rotation.set(0, lookAt * hello, Math.sin(t * 0.9) * 0.07 * hello)
-  arm.rotation.z = -0.55 + Math.sin(t * 3.1) * 0.38 * hello
-  bubble.position.y = TALL[kind] + 0.2
-  const seen = Math.max(0, (hello - 0.7) / 0.3)
-  bubble.visible = seen > 0
-  const sprite = bubble as unknown as { material: SpriteMaterial }
-  sprite.material.opacity = seen
+/** Rises from behind its stone, glances over with a small wave, then turns to watch the sky and settles down again. */
+const poseAs = (kind: Kind) => (g: Group, { hello, t, lookAt, attention }: Mood): void => {
+  const [body, arm] = g.children
+  if (!body || !arm) return
+  g.position.y = -TALL[kind] * (1 - hello) + Math.sin(t * 1.3) * 0.025 * hello
+  const away = (lookAt < 0 ? 1.9 : -1.9) + Math.sin(t * 0.32) * 0.35
+  g.rotation.set(-0.12 * (1 - attention) * hello, mix(away, lookAt, attention), Math.sin(t * 0.9) * 0.06 * hello)
+  arm.rotation.z = mix(-2.5, -0.55 + Math.sin(t * 3.1) * 0.38, attention)
 }
 const POSES = { bean: poseAs('bean'), stalk: poseAs('stalk'), puff: poseAs('puff') }
-
-function helloTexture(): CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = 256; canvas.height = 128
-  const g = canvas.getContext('2d')
-  if (g) {
-    g.fillStyle = '#f3ebe6'
-    g.beginPath(); g.roundRect(10, 8, 236, 88, 44); g.fill()
-    g.beginPath(); g.moveTo(112, 90); g.lineTo(128, 120); g.lineTo(144, 90); g.fill()
-    g.fillStyle = '#26252c'; g.font = '400 54px Marcellus, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'
-    g.fillText('hello', 128, 52)
-  }
-  const t = new CanvasTexture(canvas)
-  t.colorSpace = SRGBColorSpace
-  return t
-}
 
 const makeBoulder = (): BufferGeometry => shape(new SphereGeometry(1, 18, 13), (x, y, z) => {
   const k = 0.82 + 0.36 * layered(x * 0.9 + 4, y * 0.9 + 4, z * 0.9 + 4, 2)
@@ -102,18 +82,14 @@ function Boulders({ trail, spots }: { readonly trail: Trail; readonly spots: rea
 export function Aliens({ clock, trail, length }: { readonly clock: RefObject<SceneClock>; readonly trail: Trail; readonly length: number }) {
   const bodies: Record<Kind, BufferGeometry> = { bean: useResource(beanBody), stalk: useResource(stalkBody), puff: useResource(puffBody) }
   const arms: Record<Kind, BufferGeometry> = { bean: useResource(beanArm), stalk: useResource(stalkArm), puff: useResource(puffArm) }
-  const hello = useResource(helloTexture)
-  const [spots] = useState(() => placeAlong(47, KINDS, 14, 13, length, 2.9, 4.8))
+  const [spots] = useState(() => placeAlong(47, KINDS, 20, 32, length, 3.2, 5.2))
   return (
     <>
       <Boulders trail={trail} spots={spots} />
       {spots.map((spot) => (
-        <Creature key={spot.ahead} clock={clock} trail={trail} spot={spot} notices={15} size={SIZE[spot.kind]} pose={POSES[spot.kind]}>
-          <group>
-            <mesh geometry={bodies[spot.kind]}><meshLambertMaterial vertexColors emissive="#2b2744" /></mesh>
-            <mesh geometry={arms[spot.kind]} position={SHOULDER[spot.kind]}><meshLambertMaterial vertexColors emissive="#2b2744" /></mesh>
-          </group>
-          <sprite scale={[0.8, 0.4, 1]} visible={false}><spriteMaterial map={hello} transparent opacity={0} depthWrite={false} /></sprite>
+        <Creature key={spot.ahead} clock={clock} trail={trail} spot={spot} notices={13} size={SIZE[spot.kind]} pose={POSES[spot.kind]}>
+          <mesh geometry={bodies[spot.kind]}><meshLambertMaterial vertexColors emissive="#2b2744" /></mesh>
+          <mesh geometry={arms[spot.kind]} position={SHOULDER[spot.kind]}><meshLambertMaterial vertexColors emissive="#2b2744" /></mesh>
         </Creature>
       ))}
     </>

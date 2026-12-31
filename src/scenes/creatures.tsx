@@ -41,7 +41,17 @@ export function placeAlong<K extends string>(seed: number, kinds: readonly K[], 
 }
 
 /** How a creature is doing: 0 when it has not noticed you, 1 when it is greeting you. */
-export interface Mood { readonly hello: number; readonly t: number; readonly lookAt: number }
+export interface Mood {
+  readonly hello: number
+  readonly t: number
+  /** The turn, in radians, that would face the person. */
+  readonly lookAt: number
+  /** 1 while it is taking you in, then 0 once it has gone back to its own business. */
+  readonly attention: number
+}
+
+/** Seconds a creature spends on you before it looks away. */
+const GLANCE = 3.2
 
 interface CreatureProps {
   readonly clock: RefObject<SceneClock>
@@ -57,7 +67,7 @@ interface CreatureProps {
 /** Stands beside the trail, faces the person as they come, and greets them slowly. */
 export function Creature({ clock, trail, spot, notices, size = 1, pose, children }: CreatureProps) {
   const root = useRef<Group>(null), body = useRef<Group>(null)
-  const state = useRef({ hello: 0, last: 0 })
+  const state = useRef({ hello: 0, last: 0, met: 0 })
   const z = -spot.ahead, x = trail.x(z) + spot.side
   const faces = Math.atan2(-spot.side, 9)
 
@@ -69,13 +79,15 @@ export function Creature({ clock, trail, spot, notices, size = 1, pose, children
     if (!r.visible) return
     const near = toGo < notices && toGo > -5 ? 1 : 0
     // A new session starts everyone over. In Still, the nearest ones are already out, and nothing changes after that.
-    if (c.seconds === 0 || c.seconds < s.last) { s.hello = c.still ? near : 0; s.last = 0 }
+    if (c.seconds === 0 || c.seconds < s.last) { s.hello = c.still ? near : 0; s.met = c.still ? GLANCE / 2 : 0; s.last = 0 }
     const dt = Math.max(0, c.seconds - s.last)
     s.last = c.seconds
+    if (near) s.met += dt
     // About two seconds from hidden to greeting, so nothing jumps out.
     s.hello = Math.min(1, Math.max(0, s.hello + Math.sign(near - s.hello) * Math.min(Math.abs(near - s.hello), dt / 2.2)))
     const look = Math.atan2(trail.x(-gone) - x, -gone - z) - faces
-    pose(b, { hello: smooth(s.hello), t: c.seconds + spot.phase, lookAt: Math.max(-1.1, Math.min(1.1, look)) })
+    const attention = smooth(s.met / 1.2) * (1 - smooth((s.met - GLANCE) / 1.8))
+    pose(b, { attention, hello: smooth(s.hello), t: c.seconds + spot.phase, lookAt: Math.max(-1.1, Math.min(1.1, look)) })
   })
 
   return (
