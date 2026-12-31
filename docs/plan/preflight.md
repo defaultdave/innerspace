@@ -8,11 +8,9 @@ Secrets go from the provider straight to where they live. Never paste one into a
 
 **1. Node 24.** The Mac has Node 25.2.1, which the current Vitest does not support. `pnpm-workspace.yaml` pins Node 24.24.0 for this project, and pnpm downloads it and uses it for everything run through pnpm. A bare `node` command is still 25. Homebrew was tried first and dropped: it would have upgraded 13 shared libraries, some of which the existing Node 25 uses.
 
-```bash
-cd ~/Workspace/innerspace && pnpm exec node -v
-```
+Done 2026-12-31. `pnpm exec node -v` prints 24.24.0 in the repository once `scaffold` adds a `package.json`.
 
-**2. Repository.** Public, as the usual setup does, because rulesets are free on public repositories. Public also means anyone, including an agent in the spec's section 10 comparison, could read the plan. Use `--private` instead if that matters, and skip step 4.
+**2. Repository.** The local repository and first commit were made 2026-12-31; only the last command below is left. Public, as the usual setup does, because rulesets are free on public repositories. Public also means anyone, including an agent in the spec's section 10 comparison, could read the plan. Use `--private` instead if that matters, and skip step 4.
 
 ```bash
 cd ~/Workspace/innerspace && git init -b main

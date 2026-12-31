@@ -15,13 +15,13 @@ No unit goes to an agent until every row is met.
 | Every agent unit has criteria, scope globs and no open question | Yes. `lobby` and the worlds also need the design signed off |
 | Estimate of record written | Yes |
 | Each review round leaves a record, and owner time has a source | Verdict files in `.team-verdicts/`; Dave's time from message timestamps, plus headset time when asked at the end of a sitting |
-| Preflight closed | No: not started |
+| Preflight closed | No: in progress |
 
 ## Units
 
 | Unit | State | Route | Round | Issue | PR | Owner | Note |
 |---|---|---|---|---|---|---|---|
-| `preflight` | todo | human only | | | | Dave | `preflight.md` |
+| `preflight` | in progress | human only | | | | Dave | Node and local repository done; GitHub waits on public or private; headset is next |
 | `design` | todo | human only | | | | Dave | Can start now, no dependencies |
 | `scaffold` | todo | human-led | | | | | after `preflight` |
 | `xr-spike` | todo | human only | | | | Dave | after `preflight`; needs the headset |
@@ -49,7 +49,7 @@ Dave walks `preflight.md`.
 
 ## Next chat
 
-- **Before you start:** steps 1 to 3 of `docs/plan/preflight.md`, and the headset connected.
+- **Before you start:** steps 2, 3, 6 and 7 of `docs/plan/preflight.md`.
 - **Run:** `/pm` in a new desktop chat in `~/Workspace/innerspace`.
 - **Model and effort:** Sonnet, medium.
-- **Prompt:** Read `.claude/pm.md` and `docs/plan/STATUS.md`. Preflight steps 1 to 3 are done. Create the issues from `docs/plan/tickets/CREATE-ISSUES.md`, put their numbers in the status file, then start the `design` unit from `docs/plan/tickets/02-design.md` as a Claude Design artifact and bring me the first options. Done looks like issues numbered and options in front of me. Don't commit.
+- **Prompt:** Read `.claude/pm.md` and `docs/plan/STATUS.md`. The GitHub repository exists. Create the issues from `docs/plan/tickets/CREATE-ISSUES.md`, put their numbers in the status file, then start the `design` unit from `docs/plan/tickets/02-design.md` as a Claude Design artifact and bring me the first options. Done looks like issues numbered and options in front of me. Don't commit.
