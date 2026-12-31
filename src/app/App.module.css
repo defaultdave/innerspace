@@ -5,12 +5,13 @@
 .lobby { position: relative; min-height: 100%; max-width: 1400px; margin: 0 auto; padding: 32px clamp(20px, 4.5vw, 60px) 28px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; font-size: 18px; }
 .head h1 { font: 400 36px/1.1 var(--title); }
-.worlds { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.worlds { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
 .world { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; cursor: pointer; }
 .world input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .arch { width: 100%; height: clamp(240px, 46vh, 460px); overflow: hidden; border-radius: 240px 240px 0 0; opacity: 0.72; transition: opacity 0.4s; }
 .arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .arch[data-world='cosmos'] img { object-position: 52% 50%; }
+.arch[data-world='kaleidoscope'] img { object-position: 50% 50%; }
 .arch[data-world='abstract'] img { object-position: 6% 50%; }
 .world:hover .arch { opacity: 0.9; }
 .world:has(:checked) .arch { opacity: 1; box-shadow: 0 0 0 4px var(--ground), 0 0 0 7px var(--accent); }
@@ -68,7 +69,7 @@
 @media (max-width: 720px) {
   .lobby { justify-content: flex-start; gap: 22px; padding-top: 26px; }
   .head h1 { font-size: 30px; }
-  .worlds { gap: 16px; }
+  .worlds { gap: 12px; }
   .arch { height: 156px; }
   .worlds .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .chosen { display: block; }

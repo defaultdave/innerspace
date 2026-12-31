@@ -7,13 +7,13 @@ const ARROWS: Record<string, readonly [number, number]> = {
 }
 
 /** Drag or arrow keys turn the view in the preview. The view never turns by itself. */
-export function LookAround({ enabled }: { readonly enabled: boolean }) {
+export function LookAround({ enabled, tilt = 0.12 }: { readonly enabled: boolean; readonly tilt?: number }) {
   const { camera, gl } = useThree()
-  const view = useRef({ yaw: 0, pitch: 0.12 })
+  const view = useRef({ yaw: 0, pitch: tilt })
   useEffect(() => {
     const v = view.current, el = gl.domElement
     const apply = (): void => { camera.rotation.set(v.pitch, v.yaw, 0, 'YXZ') }
-    v.yaw = 0; v.pitch = 0.12; apply()
+    v.yaw = 0; v.pitch = tilt; apply()
     if (!enabled) return
     const turn = (dx: number, dy: number): void => { v.yaw += dx; v.pitch = Math.min(1.3, Math.max(-1.2, v.pitch + dy)); apply() }
     let from: { x: number; y: number; id: number } | null = null
@@ -27,7 +27,7 @@ export function LookAround({ enabled }: { readonly enabled: boolean }) {
     const up = (): void => { from = null }
     const press = (e: KeyboardEvent): void => {
       const by = ARROWS[e.code]
-      if (!by || e.target instanceof HTMLInputElement) return
+      if (!by || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
       e.preventDefault()
       turn(by[0], by[1])
     }
@@ -43,6 +43,6 @@ export function LookAround({ enabled }: { readonly enabled: boolean }) {
       el.removeEventListener('pointercancel', up)
       window.removeEventListener('keydown', press)
     }
-  }, [camera, gl, enabled])
+  }, [camera, gl, enabled, tilt])
   return null
 }

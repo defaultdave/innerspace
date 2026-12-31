@@ -1,4 +1,5 @@
 import type { RefObject } from 'react'
+import type { Settings } from '../lib/settings/settings'
 
 /** What a world needs to know about time. Everything here stands still while the session is paused. */
 export interface SceneClock {
@@ -10,4 +11,11 @@ export interface SceneClock {
   still: boolean
 }
 
-export interface WorldProps { readonly clock: RefObject<SceneClock> }
+export interface WorldProps {
+  readonly clock: RefObject<SceneClock>
+  /** For a world with choices of its own. */
+  readonly settings: Settings
+  readonly onSettings: (change: Partial<Settings>) => void
+  /** True while the person is adjusting the world from the lobby, outside a session. */
+  readonly shaping: boolean
+}

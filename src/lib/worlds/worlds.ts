@@ -1,5 +1,5 @@
 export interface WorldMeta {
-  readonly id: 'cosmos' | 'abstract' | 'happy-path'
+  readonly id: 'cosmos' | 'abstract' | 'happy-path' | 'kaleidoscope'
   readonly name: string
   readonly intention: string
   readonly description: string
@@ -16,4 +16,6 @@ export const WORLDS: readonly WorldMeta[] = [
     description: 'Large, softly lit rounded forms standing in a dim gallery.' },
   { id: 'happy-path', name: 'Choose the Happy Path', intention: 'Hope and renewal', preview: '/previews/happy-path.webp', travels: true,
     description: 'A pale path winding through soft green hills toward a warm horizon, with rabbits, deer and sheep beside it.' },
+  { id: 'kaleidoscope', name: 'The Kaleidoscope', intention: 'Drift and wonder', preview: '/previews/kaleidoscope.jpg', travels: false,
+    description: 'An endless tunnel of translucent petals, diamonds and ribbons that drifts slowly past on every side.' },
 ]

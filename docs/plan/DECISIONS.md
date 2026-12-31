@@ -24,3 +24,5 @@ Append only. Newest at the bottom.
 | 2026-12-31 | Travel is a third motion setting and the default. Gentle and Still stay in place, and a system request for reduced motion starts on Still | Built with the change, can be reversed | Steady movement can make some people queasy in VR, so it has to be easy to turn off |
 | 2026-12-31 | Travel speed and smoothness are good as they are | Dave | "Slow but smooth" |
 | 2026-12-31 | Fewer aliens, no speech bubble, and a short glance instead of watching the whole way | Dave | Being stared at was too much |
+| 2026-12-31 | Kaleidoscope is a fourth world inside InnerSpace, from its own brief | Dave | "Create it as a fourth world" |
+| 2026-12-31 | Kaleidoscope has its own VR panel, pointers and music. The other worlds keep theirs | Built with the world, can be changed | Its brief asks for a full panel, a complete Hide and B to recenter, which the shared tray does not do |
