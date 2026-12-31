@@ -10,11 +10,11 @@ This is a wellness and creative experience. It is not a medical device or a trea
 
 ## Status
 
-Working demo, as of 31 December 2026. All three worlds, timed sessions, sound and VR entry are built and online. The next step is a full check in a real Quest 2, the headset this is aimed at.
+Working demo, as of 31 December 2026. All four worlds, timed sessions, sound and VR entry are built and online. The next step is a full check in a real Quest 2, the headset this is aimed at.
 
 | Area | State |
 |---|---|
-| Lobby, sessions, three worlds, sound, closing note | Built |
+| Lobby, sessions, four worlds, sound, closing note | Built |
 | VR entry and in-VR controls | Built, tested with an emulated Quest 2 |
 | Real Quest 2: comfort, frame rate, depth, text size | Not recorded yet |
 | Screen reader pass, real phones, sound by ear | Not checked yet |
@@ -22,13 +22,14 @@ Working demo, as of 31 December 2026. All three worlds, timed sessions, sound an
 
 ## Features
 
-**Three worlds**
+**Four worlds**
 
 | World | What happens |
 |---|---|
 | The Cosmos | You glide along a glowing trail under a pale planet, past crystals and drifting rocks. Now and then a small alien rises from behind a stone, waves, and goes back to watching the sky |
 | The Abstract | You sit in a dim gallery of large, soft forms that turn slowly |
 | Choose the Happy Path | You drift along a winding path through green hills toward a warm horizon, past rabbits, deer and sheep, with birds overhead |
+| The Kaleidoscope | You float through an endless tunnel of translucent petals, diamonds and ribbons, with the middle always open. You can restyle each of its three layers as you go. [More about it](docs/kaleidoscope.md) |
 
 **Sessions**
 
@@ -48,10 +49,11 @@ Working demo, as of 31 December 2026. All three worlds, timed sessions, sound an
 
 - Enter from the headset's browser and stay seated
 - A low tray of controls has pause, end, motion, sound and volume. It tucks itself away after a few seconds; point at Controls, or press A or X, to bring it back
+- The Kaleidoscope has a larger panel with everything adjustable. Hide clears it completely and any trigger brings it back. The right B button lines the tunnel up with wherever you are looking, including straight up
 
 **Sound and comfort**
 
-- Soft wind made in code, off until you turn it on
+- Soft wind made in code, off until you turn it on. The Kaleidoscope has its own music and ambience, mixed separately
 - Keyboard controls in the browser preview: arrow keys look around, Space pauses, M turns sound on or off, Escape ends
 
 ## Run it
@@ -67,6 +69,7 @@ pnpm dev
 |---|---|
 | `pnpm dev` | Development server |
 | `pnpm check` | Types, lint, unit tests and build, the same as CI |
+| `pnpm audio` | Makes the Kaleidoscope's sound files again. Needs ffmpeg |
 | `pnpm build`, `pnpm preview` | Build, then serve the build |
 
 ## Try it in a headset
@@ -113,4 +116,4 @@ World, length, motion and sound settings are saved in the browser. The intention
 
 ## Assets
 
-The worlds, pictures and sound are original and made for this project. Fonts are Marcellus and Hanken Grotesk (SIL Open Font License). Controller models in `public/xr-profiles` come from [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT, licence included).
+The worlds, pictures and sound are original and made for this project. The Kaleidoscope's music and ambience are synthesised by `scripts/make-audio.mjs`. Fonts are Marcellus and Hanken Grotesk (SIL Open Font License). Controller models in `public/xr-profiles` come from [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) (MIT, licence included).

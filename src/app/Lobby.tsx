@@ -13,12 +13,13 @@ interface LobbyProps {
   readonly onSettings: (change: Partial<Settings>) => void
   readonly onIntention: (text: string) => void
   readonly onReset: () => void
+  readonly onShape: () => void
   readonly onStart: (mode: SessionMode) => void
 }
 
 const NO_VR = 'This browser can’t open VR. You can still sit with any world in the preview, or open this page in your headset.'
 
-export function Lobby({ settings, intention, vr, message, onSettings, onIntention, onReset, onStart }: LobbyProps) {
+export function Lobby({ settings, intention, vr, message, onSettings, onIntention, onReset, onShape, onStart }: LobbyProps) {
   const chosen = WORLDS.find((w) => w.id === settings.world)
   const note = message ?? (vr === 'no' ? NO_VR : null)
   return (
@@ -39,6 +40,7 @@ export function Lobby({ settings, intention, vr, message, onSettings, onIntentio
         <Choices legend="Length" name="minutes" value={settings.minutes} onChange={(minutes) => onSettings({ minutes })} options={DURATIONS.map((d) => ({ value: d, label: `${d} min` }))} />
         <Choices legend="Motion" name="motion" value={motionIn(settings)} onChange={(motion) => onSettings({ motion })} options={motionsFor(settings.world).map((m) => ({ value: m, label: MOTION_NAMES[m] }))} />
         <Choices legend="Sound" name="sound" value={settings.sound ? 'on' : 'off'} onChange={(v) => onSettings({ sound: v === 'on' })} options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]} />
+        {settings.world === 'kaleidoscope' && <button type="button" className={css.plain} onClick={onShape}>Tunnel and music</button>}
         <label className={css.field}>
           <span>Intention, never saved</span>
           <input type="text" maxLength={120} autoComplete="off" value={intention} onChange={(e) => onIntention(e.target.value)} />

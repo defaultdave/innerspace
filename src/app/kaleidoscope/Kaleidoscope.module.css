@@ -1,0 +1,45 @@
+.sheet { position: absolute; inset: 0 0 0 auto; width: min(400px, 100%); display: flex; flex-direction: column; background: rgb(29 28 34 / 0.94); pointer-events: auto; }
+.sheet > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px 14px; }
+.sheet > header h1, .sheet > header h2 { font: 400 26px/1.15 var(--title); }
+.sheet > header button { min-height: 44px; padding: 0 20px; font-size: 16px; }
+.controls { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 28px; }
+.controls section { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+.controls section > * { max-width: 100%; }
+
+.designs { width: 100%; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.designs legend { padding: 0; margin-bottom: 6px; font-size: 14px; }
+.designs label { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px 8px; font-size: 13px; line-height: 1.2; text-align: center; color: var(--soft); border-bottom: 3px solid transparent; cursor: pointer; }
+.designs input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.designs svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.designs [data-design='rose'] svg { color: #f09aa6; }
+.designs [data-design='teal'] svg { color: #74dcd8; }
+.designs [data-design='gold'] svg { color: #eebc6a; }
+.designs [data-design='jade'] svg { color: #86dca8; }
+.designs [data-design='violet'] svg { color: #bda9f5; }
+.designs label:has(:checked) { color: var(--text); font-weight: 600; border-color: var(--accent); }
+.designs label:has(:focus-visible) { outline: 3px solid var(--focus); }
+
+.slider { width: 100%; display: grid; grid-template-columns: 1fr auto; font-size: 14px; }
+.slider span[aria-hidden] { font-variant-numeric: tabular-nums; color: var(--soft); }
+.slider input { grid-column: 1 / -1; width: 100%; height: 36px; margin: 0; accent-color: var(--accent); }
+.select { width: 100%; display: grid; gap: 6px; font-size: 14px; }
+.select select { min-height: 46px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 4px; background: var(--sunken); color: var(--text); font: inherit; font-size: 16px; }
+.more { width: 100%; font-size: 15px; }
+.more summary { min-height: 44px; display: flex; align-items: center; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.more form { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.more form label { width: 100%; flex: none; }
+.more form button { min-height: 44px; }
+.agent { margin-top: 8px; color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
+
+/* Nothing here catches a drag except the controls themselves. */
+.view { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; }
+.view > section { pointer-events: auto; margin: 0; }
+.above { position: relative; flex: 1; min-height: 0; }
+.whole { position: fixed; inset: 0; pointer-events: none; }
+.passive { pointer-events: none !important; }
+
+@media (max-width: 720px) {
+  .sheet { inset: auto 0 0 0; width: 100%; height: 62%; }
+  .sheet > header { padding: 12px 20px 10px; }
+  .controls { padding: 0 20px 24px; }
+}

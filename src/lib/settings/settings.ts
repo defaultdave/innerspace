@@ -1,3 +1,4 @@
+import { KALEIDOSCOPE, parseKaleidoscope, type Kaleidoscope } from '../kaleidoscope/kaleidoscope'
 import { WORLDS, type WorldId } from '../worlds/worlds'
 
 export const DURATIONS = [3, 5, 10] as const
@@ -12,6 +13,7 @@ export interface Settings {
   readonly motion: Motion
   readonly sound: boolean
   readonly volume: number
+  readonly kaleidoscope: Kaleidoscope
 }
 
 const KEY = 'innerspace.settings.2'
@@ -23,7 +25,7 @@ export const motionsFor = (id: WorldId): readonly Motion[] => (travels(id) ? MOT
 export const motionIn = (s: Settings): Motion => (s.motion === 'travel' && !travels(s.world) ? 'gentle' : s.motion)
 
 export const defaults = (reducedMotion: boolean): Settings => ({
-  world: 'cosmos', minutes: 5, motion: reducedMotion ? 'still' : 'travel', sound: false, volume: 0.4,
+  world: 'cosmos', minutes: 5, motion: reducedMotion ? 'still' : 'travel', sound: false, volume: 0.4, kaleidoscope: KALEIDOSCOPE,
 })
 
 /** Saved text is untrusted: every field is checked, and anything odd falls back to its default. */
@@ -38,6 +40,7 @@ export function parseSettings(text: string | null, fallback: Settings): Settings
     motion: MOTIONS.find((m) => m === r.motion) ?? fallback.motion,
     sound: typeof r.sound === 'boolean' ? r.sound : fallback.sound,
     volume: typeof r.volume === 'number' && r.volume >= 0 && r.volume <= 1 ? r.volume : fallback.volume,
+    kaleidoscope: parseKaleidoscope(r.kaleidoscope),
   }
 }
 

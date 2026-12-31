@@ -1,14 +1,17 @@
 import type { WorldId } from '../lib/worlds/worlds'
 
+/** Kaleidoscope has its own music and ambience, in mixer.ts. */
+type WindyWorld = Exclude<WorldId, 'kaleidoscope'>
+
 /** Soft wind made in code: filtered noise with a very slow swell. No files, no music. */
 export interface Ambience {
   /** Must be called from a click, which is when browsers allow sound. False when the browser refuses. */
   readonly unlock: () => Promise<boolean>
-  readonly play: (world: WorldId, volume: number) => void
+  readonly play: (world: WindyWorld, volume: number) => void
   readonly stop: () => void
 }
 
-const TONE: Record<WorldId, readonly [low: number, high: number, level: number]> = {
+const TONE: Record<WindyWorld, readonly [low: number, high: number, level: number]> = {
   cosmos: [40, 210, 0.9], abstract: [70, 340, 0.6], 'happy-path': [160, 760, 0.38],
 }
 

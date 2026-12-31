@@ -5,6 +5,8 @@ const pointer = {
   grabPointer: false,
 } as const
 
+const hand = { ...pointer, model: false, touchPointer: false } as const
+
 export const xr = createXRStore({
   // The browser's own offer to enter VR would skip the comfort notice.
   offerSession: false,
@@ -17,7 +19,7 @@ export const xr = createXRStore({
   // Controller models ship with the app, so nothing is fetched from another site.
   baseAssetPath: new URL('/xr-profiles/', window.location.origin).href,
   controller: pointer,
-  hand: { ...pointer, model: false, touchPointer: false },
+  hand,
   gaze: false,
   screenInput: false,
   transientPointer: false,
@@ -31,3 +33,9 @@ export const xr = createXRStore({
   meshDetection: false,
   planeDetection: false,
 })
+
+/** Kaleidoscope draws its own beams. Turning the usual ones off for it also keeps them away when its panel is hidden. */
+export function showUsualPointers(on: boolean): void {
+  xr.setController(on ? pointer : false)
+  xr.setHand(on ? hand : false)
+}

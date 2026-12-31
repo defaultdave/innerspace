@@ -42,8 +42,9 @@ export function Finished({ intention, onLeave }: { readonly intention: string; r
         </label>
         <p className={css.quiet}>This is never saved or sent. It disappears when you leave this screen.</p>
         <div className={css.actions}>
-          <button type="button" className={css.primary} onClick={onLeave}>Skip to the lobby</button>
+          <button type="button" className={css.primary} onClick={onLeave}>Done</button>
           <button type="button" className={css.plain} onClick={copy} disabled={!note && grounded === 0}>Copy</button>
+          <button type="button" className={css.link} onClick={onLeave}>Skip</button>
         </div>
         <p role="status">{COPY_RESULT[copied]}</p>
       </div>

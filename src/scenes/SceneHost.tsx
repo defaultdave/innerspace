@@ -15,6 +15,7 @@ const SCENES: Record<WorldId, LazyExoticComponent<ComponentType<WorldProps>>> = 
   cosmos: lazy(() => import('./cosmos/Cosmos')),
   abstract: lazy(() => import('./abstract/Abstract')),
   'happy-path': lazy(() => import('./happy-path/HappyPath')),
+  kaleidoscope: lazy(() => import('./kaleidoscope/Kaleidoscope')),
 }
 
 /** Advances world time only while the session is active and motion is on, and sets the overall brightness. */
@@ -39,11 +40,12 @@ export interface SceneHostProps {
   readonly settings: Settings
   readonly onSettings: (change: Partial<Settings>) => void
   readonly live: boolean
+  readonly shaping: boolean
   readonly inPreview: boolean
   readonly label: string
 }
 
-export function SceneHost({ settings, onSettings, live, inPreview, label }: SceneHostProps) {
+export function SceneHost({ settings, onSettings, live, shaping, inPreview, label }: SceneHostProps) {
   const clock = useRef<SceneClock>({ seconds: 0, travel: 0, still: false })
   const World = SCENES[settings.world]
   useEffect(() => { if (live) Object.assign(clock.current, { seconds: 0, travel: 0 }) }, [settings.world, live])
@@ -56,9 +58,10 @@ export function SceneHost({ settings, onSettings, live, inPreview, label }: Scen
       <color attach="background" args={['#17161f']} />
       <XR store={xr}>
         <Pace clock={clock} motion={motionIn(settings)} />
-        <LookAround enabled={inPreview} />
-        <Suspense fallback={null}><World key={settings.world} clock={clock} /></Suspense>
-        <VrTray settings={settings} onSettings={onSettings} />
+        <LookAround enabled={inPreview} {...(settings.world === 'kaleidoscope' ? { tilt: 0 } : {})} />
+        <Suspense fallback={null}><World key={settings.world} clock={clock} settings={settings} onSettings={onSettings} shaping={shaping} /></Suspense>
+        {/* Kaleidoscope brings its own panel. */}
+        {settings.world !== 'kaleidoscope' && <VrTray settings={settings} onSettings={onSettings} />}
       </XR>
     </Canvas>
   )
