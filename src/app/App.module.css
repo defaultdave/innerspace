@@ -1,0 +1,82 @@
+.stage { position: fixed; inset: 0; touch-action: none; }
+.stage[data-hidden='true'] { visibility: hidden; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.lobby { position: relative; min-height: 100%; max-width: 1400px; margin: 0 auto; padding: 32px clamp(20px, 4.5vw, 60px) 28px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; font-size: 18px; }
+.head h1 { font: 400 36px/1.1 var(--title); }
+.worlds { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.world { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; cursor: pointer; }
+.world input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.arch { width: 100%; height: clamp(240px, 46vh, 460px); overflow: hidden; border-radius: 240px 240px 0 0; opacity: 0.72; transition: opacity 0.4s; }
+.arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.arch[data-world='cosmos'] img { object-position: 52% 50%; }
+.arch[data-world='abstract'] img { object-position: 6% 50%; }
+.world:hover .arch { opacity: 0.9; }
+.world:has(:checked) .arch { opacity: 1; box-shadow: 0 0 0 4px var(--ground), 0 0 0 7px var(--accent); }
+.world:has(:focus-visible) .arch { outline: 3px solid var(--focus); outline-offset: 10px; }
+.name { font: 400 25px/1.2 var(--title); }
+.line { display: block; margin-top: 4px; font: 400 16px/1.4 'Hanken Grotesk', system-ui, sans-serif; color: var(--soft); }
+.chosen { display: none; }
+
+.settings { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 34px; padding-top: 20px; border-top: 1px solid var(--line); }
+.group { border: 0; margin: 0; padding: 0; }
+.group legend, .field > span { padding: 0; margin-bottom: 6px; font-size: 14px; display: block; }
+.choices { display: flex; gap: 2px; }
+.choice { position: relative; min-height: 44px; min-width: 44px; padding: 0 14px; display: grid; place-items: center; border-bottom: 3px solid transparent; color: var(--soft); cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.choice:has(:checked) { border-color: var(--accent); color: var(--text); font-weight: 600; }
+.choice:has(:focus-visible) { outline: 3px solid var(--focus); }
+.field { flex: 1 1 200px; }
+.field input { width: 100%; min-height: 46px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 4px; background: var(--sunken); }
+.volume input { width: 130px; height: 44px; accent-color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.primary, .plain { min-height: 52px; padding: 0 24px; border-radius: 4px; border: 1px solid var(--accent); font-size: 17px; }
+.primary { background: var(--accent); color: var(--ground); font-weight: 600; }
+.plain { background: transparent; }
+.primary:hover { background: #fff3ea; }
+.plain:hover { background: var(--raised); }
+.plain:disabled { opacity: 0.55; cursor: default; }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; color: var(--soft); font-size: 15px; }
+.note { padding: 12px 18px; background: var(--raised); color: var(--text); border-radius: 4px; }
+.quiet { color: var(--soft); font-size: 15px; }
+
+.notice { max-width: 540px; width: calc(100% - 40px); padding: 34px; border: 0; border-radius: 4px; background: var(--text); color: var(--ground); font-size: 17px; }
+.notice::backdrop { background: rgb(10 10 22 / 0.7); }
+.notice h2 { font: 400 30px/1.15 var(--title); margin-bottom: 14px; }
+.notice p { margin-bottom: 14px; }
+.notice .primary { background: var(--ground); color: var(--text); border-color: var(--ground); }
+.notice .plain { border-color: var(--ground); }
+.notice .plain:hover { background: #e2d8d3; }
+
+.over { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; }
+.message { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; font-size: 20px; }
+.message h1 { font: 400 clamp(38px, 6vw, 62px)/1.1 var(--title); outline-offset: 12px; }
+.message .actions { justify-content: center; }
+.over button, .bar, .reflect { pointer-events: auto; }
+.dim { background: rgb(20 19 26 / 0.58); }
+.bar { margin-top: auto; padding: 14px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: var(--ground); }
+.time { flex: 1; min-width: 100px; font: 400 26px/1.2 var(--title); font-variant-numeric: tabular-nums; }
+.bar .primary, .bar .plain { min-height: 48px; padding: 0 18px; font-size: 16px; }
+.scroll { overflow-y: auto; padding: 16px; pointer-events: auto; }
+.reflect { width: min(520px, 100%); margin: auto; padding: 30px; display: flex; flex-direction: column; gap: 20px; background: var(--ground); border-radius: 4px; }
+.reflect h1 { font: 400 32px/1.15 var(--title); }
+.reflect .field { flex: none; }
+.reflect textarea { width: 100%; min-height: 96px; padding: 12px; resize: vertical; border: 1px solid var(--edge); border-radius: 4px; background: var(--sunken); color: inherit; font: inherit; }
+
+@media (max-width: 720px) {
+  .lobby { justify-content: flex-start; gap: 22px; padding-top: 26px; }
+  .head h1 { font-size: 30px; }
+  .worlds { gap: 16px; }
+  .arch { height: 156px; }
+  .worlds .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chosen { display: block; }
+  .chosen .name { font-size: 28px; }
+  .settings { gap: 18px 24px; }
+  .settings .field { flex-basis: 100%; }
+  .lobby .actions { width: 100%; }
+  .actions > * { flex: 1 1 140px; }
+  .time { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .arch { transition: none; } }
