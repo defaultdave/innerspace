@@ -1,3 +1,5 @@
+import type { Motion } from '../settings/settings'
+
 /** The rules of a session as plain functions: when time counts, what pausing means, what finishing means. */
 export type SessionPhase = 'ready' | 'active' | 'paused' | 'finished' | 'exited'
 export type SessionMode = 'vr' | 'preview'
@@ -73,6 +75,16 @@ export function presenceOf(s: SessionState): number {
 export function paceOf(s: SessionState): number {
   if (s.phase !== 'active') return 0
   return Math.min(smooth(s.elapsedMs / ARRIVE_MS), smooth((s.durationMs - s.elapsedMs) / SETTLE_MS))
+}
+
+/**
+ * The next travel speed, 0 to 1. Changes ease over a second or two, because a sudden start is what makes people queasy.
+ * Pause and Still are the exception: someone asking for motion to stop gets it at once.
+ */
+export function nextSpeed(speed: number, s: SessionState, motion: Motion, dt: number): number {
+  if (s.phase !== 'active' || motion === 'still') return 0
+  const goal = motion === 'travel' ? paceOf(s) : 0, next = speed + (goal - speed) * Math.min(1, dt * 1.4)
+  return next < 0.002 ? 0 : next
 }
 
 export function remainingLabel(s: SessionState): string {

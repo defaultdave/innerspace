@@ -63,7 +63,7 @@ export function App() {
     if (!opened) setMessage('VR didn’t open. Check that your headset is ready and try again, or start the preview.')
   }
   const end = useCallback(() => { if (session.getState().mode === 'vr') leaveVr(); session.end() }, [])
-  useEffect(() => { if (phase === 'exited') { session.clear(); if (inTunnel) setIntention('') } }, [phase, inTunnel])
+  useEffect(() => { if (phase === 'exited') { session.clear(); setIntention('') } }, [phase])
 
   // Sound follows the session: it plays only while a session is active, and never in a hidden page.
   const ending = useSession((s) => (s.phase === 'active' ? Math.min(EASE_OUT_MS, Math.max(0, s.durationMs - s.elapsedMs)) : EASE_OUT_MS))
@@ -101,7 +101,7 @@ export function App() {
       {shaping && <main className={sheet.whole}><Sheet title="Tunnel and music" settings={settings} onSettings={change} onClose={() => setShaping(false)} /></main>}
       {running && inTunnel && mode === 'preview' && <KaleidoscopeScreen settings={settings} soundBlocked={soundBlocked} onSettings={change} onEnd={end} />}
       {running && !(inTunnel && mode === 'preview') && <SessionScreen settings={settings} soundBlocked={soundBlocked} onSettings={change} onEnd={end} />}
-      {phase === 'finished' && <Finished intention={intention} onLeave={() => { if (mode === 'vr') leaveVr(); session.clear(); if (inTunnel) setIntention('') }} />}
+      {phase === 'finished' && <Finished intention={intention} onLeave={() => { if (mode === 'vr') leaveVr(); session.clear(); setIntention('') }} />}
       {asking && <Notice travels={motionIn(settings) === 'travel'} drifts={inTunnel && settings.motion !== 'still'} onAccept={() => void begin()} onClose={() => setAsking(null)} />}
     </>
   )
