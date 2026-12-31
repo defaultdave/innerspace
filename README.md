@@ -41,7 +41,7 @@ Working demo, as of 31 December 2026. All four worlds, timed sessions, sound and
 
 **Motion, your choice**
 
-- **Travel** carries you slowly forward in The Cosmos and the Happy Path. It never turns your view, and it speeds up and slows down gradually
+- **Travel** carries you slowly forward in The Cosmos and the Happy Path. It never turns your view. It starts gradually, and Pause and Still stop it at once
 - **Gentle** keeps you in one place while the world moves softly
 - **Still** stops all scenery movement. It is the starting choice when your system asks for reduced motion
 
