@@ -10,7 +10,7 @@ Secrets go from the provider straight to where they live. Never paste one into a
 
 Done 2026-12-31. `pnpm exec node -v` prints 24.24.0 in the repository once `scaffold` adds a `package.json`.
 
-**2. Repository.** The local repository and first commit were made 2026-12-31; only the last command below is left. Public, as the usual setup does, because rulesets are free on public repositories. Public also means anyone, including an agent in the spec's section 10 comparison, could read the plan. Use `--private` instead if that matters, and skip step 4.
+**2. Repository.** Done 2026-12-31: https://github.com/defaultdave/innerspace. The commands are kept as a record. Public, as the usual setup does, because rulesets are free on public repositories. Public also means anyone, including an agent in the spec's section 10 comparison, could read the plan. Use `--private` instead if that matters, and skip step 4.
 
 ```bash
 cd ~/Workspace/innerspace && git init -b main
@@ -28,7 +28,7 @@ cd ~/Workspace/innerspace && git commit -m "Plan InnerSpace"
 cd ~/Workspace/innerspace && gh repo create defaultdave/innerspace --public --source . --remote origin --push
 ```
 
-**3. Merge settings.**
+**3. Merge settings.** Done 2026-12-31.
 
 ```bash
 gh repo edit defaultdave/innerspace --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false --delete-branch-on-merge

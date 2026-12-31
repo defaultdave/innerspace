@@ -14,3 +14,4 @@ Append only. Newest at the bottom.
 | 2026-12-31 | Scope: finish the milestone, then worlds, sound, settings, reflection, until the weekend ends | Dave | The full plan is about 15 hours against 12 assumed |
 | 2026-12-31 | First world: The Cosmos | Dave | Needs the least geometry |
 | 2026-12-31 | No automated merge setup. Dave merges each pull request once its checks pass | Dave | Too much setup for a weekend. A departure from `plan-project`, which adds a `merge-desk` unit |
+| 2026-12-31 | The repository is public | Dave | "public is fine". Required checks are free on public repositories |
