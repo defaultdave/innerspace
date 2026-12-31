@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { remainingLabel } from '../lib/session/session'
-import type { Settings } from '../lib/settings/settings'
+import { MOTION_NAMES, motionIn, motionsFor, type Settings } from '../lib/settings/settings'
 import css from './App.module.css'
 import { session, useSession } from './session'
 
@@ -19,7 +19,9 @@ export function SessionScreen({ settings, soundBlocked, onSettings, onEnd }: Ses
   const main = useRef<HTMLButtonElement>(null)
   useEffect(() => { main.current?.focus() }, [])
 
-  const { sound, motion, volume } = settings
+  const { sound, volume } = settings
+  const motion = motionIn(settings), motions = motionsFor(settings.world)
+  const nextMotion = motions[(motions.indexOf(motion) + 1) % motions.length] ?? 'still'
   useEffect(() => {
     const press = (e: KeyboardEvent): void => {
       const onControl = e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement
@@ -40,7 +42,7 @@ export function SessionScreen({ settings, soundBlocked, onSettings, onEnd }: Ses
       <section className={css.bar} aria-label="Session controls">
         <div className={css.time} role="timer" aria-live="off">{time} left</div>
         <button ref={main} type="button" className={css.primary} onClick={toggle}>{paused ? 'Resume' : 'Pause'}</button>
-        <button type="button" className={css.plain} onClick={() => onSettings({ motion: motion === 'still' ? 'gentle' : 'still' })}>Motion: {motion === 'still' ? 'Still' : 'Gentle'}</button>
+        <button type="button" className={css.plain} onClick={() => onSettings({ motion: nextMotion })}>Motion: {MOTION_NAMES[motion]}</button>
         <button type="button" className={css.plain} onClick={() => onSettings({ sound: !sound })}>{sound ? 'Mute' : 'Turn sound on'}</button>
         {sound && (
           <label className={css.volume}>

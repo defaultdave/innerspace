@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Vector3, type Group } from 'three'
 import { session, useSession } from '../app/session'
 import { remainingLabel } from '../lib/session/session'
-import type { Settings } from '../lib/settings/settings'
+import { MOTION_NAMES, motionIn, motionsFor, type Settings } from '../lib/settings/settings'
 import { BODY, INK, Label, PAPER, TITLE, VrButton, VrVolume } from './VrControls'
 import { leaveVr } from './useVr'
 
@@ -65,10 +65,11 @@ function Tray({ settings, onSettings }: VrTrayProps) {
           <VrButton at={[-0.01, 0.06]} w={0.23} h={0.085} text={paused ? 'Resume' : 'Pause'} primary press={() => (paused ? session.resume() : session.pause('user'))} />
           <VrButton at={[0.215, 0.06]} w={0.2} h={0.085} text="End session" press={leaveVr} />
           <VrButton at={[0.373, 0.06]} w={0.096} h={0.085} text="Hide" press={() => setWanted(false)} />
-          <VrButton at={[-0.355, -0.062]} w={0.11} text="Still" on={settings.motion === 'still'} press={() => onSettings({ motion: 'still' })} />
-          <VrButton at={[-0.225, -0.062]} w={0.13} text="Gentle" on={settings.motion === 'gentle'} press={() => onSettings({ motion: 'gentle' })} />
-          <VrButton at={[-0.035, -0.062]} w={0.22} text={settings.sound ? 'Mute' : 'Turn sound on'} press={() => onSettings({ sound: !settings.sound })} />
-          <VrVolume at={[0.25, -0.062]} w={0.33} value={settings.volume} set={(volume) => onSettings({ volume })} />
+          {motionsFor(settings.world).map((m, i) => (
+            <VrButton key={m} at={[-0.365 + i * 0.122, -0.062]} w={0.115} text={MOTION_NAMES[m]} on={motionIn(settings) === m} press={() => onSettings({ motion: m })} />
+          ))}
+          <VrButton at={[0.055, -0.062]} w={0.2} text={settings.sound ? 'Mute' : 'Sound on'} press={() => onSettings({ sound: !settings.sound })} />
+          <VrVolume at={[0.292, -0.062]} w={0.25} value={settings.volume} set={(volume) => onSettings({ volume })} />
         </>
       )}
     </group>

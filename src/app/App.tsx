@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createAmbience } from '../audio/ambience'
 import type { SessionMode } from '../lib/session/session'
-import { defaults, forgetSettings, loadSettings, saveSettings, type Settings } from '../lib/settings/settings'
+import { defaults, forgetSettings, loadSettings, motionIn, saveSettings, type Settings } from '../lib/settings/settings'
 import { WORLDS } from '../lib/worlds/worlds'
 import { SceneHost } from '../scenes/SceneHost'
 import { enterVr, leaveVr, useVrLifecycle, useVrSupport } from '../xr/useVr'
@@ -80,7 +80,7 @@ export function App() {
       {!live && <Lobby settings={settings} intention={intention} vr={vr} message={message} onSettings={change} onIntention={setIntention} onReset={reset} onStart={setAsking} />}
       {running && <SessionScreen settings={settings} soundBlocked={soundBlocked} onSettings={change} onEnd={end} />}
       {phase === 'finished' && <Finished intention={intention} onLeave={() => { if (mode === 'vr') leaveVr(); session.clear() }} />}
-      {asking && <Notice onAccept={() => void begin()} onClose={() => setAsking(null)} />}
+      {asking && <Notice travels={motionIn(settings) === 'travel'} onAccept={() => void begin()} onClose={() => setAsking(null)} />}
     </>
   )
 }

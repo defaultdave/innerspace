@@ -1,6 +1,6 @@
 import { Choices } from '../components/Choices'
 import type { SessionMode } from '../lib/session/session'
-import { DURATIONS, type Settings } from '../lib/settings/settings'
+import { DURATIONS, MOTION_NAMES, motionIn, motionsFor, type Settings } from '../lib/settings/settings'
 import { WORLDS } from '../lib/worlds/worlds'
 import type { VrSupport } from '../xr/useVr'
 import css from './App.module.css'
@@ -37,7 +37,7 @@ export function Lobby({ settings, intention, vr, message, onSettings, onIntentio
       <div className={css.chosen} aria-hidden="true"><div className={css.name}>{chosen?.name}<span className={css.line}>{chosen?.intention}</span></div></div>
       <div className={css.settings}>
         <Choices legend="Length" name="minutes" value={settings.minutes} onChange={(minutes) => onSettings({ minutes })} options={DURATIONS.map((d) => ({ value: d, label: `${d} min` }))} />
-        <Choices legend="Motion" name="motion" value={settings.motion} onChange={(motion) => onSettings({ motion })} options={[{ value: 'still', label: 'Still' }, { value: 'gentle', label: 'Gentle' }]} />
+        <Choices legend="Motion" name="motion" value={motionIn(settings)} onChange={(motion) => onSettings({ motion })} options={motionsFor(settings.world).map((m) => ({ value: m, label: MOTION_NAMES[m] }))} />
         <Choices legend="Sound" name="sound" value={settings.sound ? 'on' : 'off'} onChange={(v) => onSettings({ sound: v === 'on' })} options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]} />
         <label className={css.field}>
           <span>Intention, never saved</span>

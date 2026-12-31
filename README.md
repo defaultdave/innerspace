@@ -27,7 +27,7 @@ VR needs HTTPS, or `localhost`. With a Quest in developer mode on a USB cable, t
 adb reverse tcp:5173 tcp:5173
 ```
 
-Then open `http://localhost:5173` in the Quest browser, choose a world, and press Enter VR. A tray of controls sits low in front of you. It tucks itself away after a few seconds; point at Controls, or press A or X, to bring it back.
+Then open `http://localhost:5173` in the Quest browser, choose a world, and press Enter VR. In The Cosmos and the Happy Path you travel slowly along a trail, past animals or friendly aliens. Choose Gentle or Still to stay in one place. A tray of controls sits low in front of you. It tucks itself away after a few seconds; point at Controls, or press A or X, to bring it back.
 
 ## How it is built
 
@@ -36,7 +36,7 @@ React, TypeScript and Vite, with Three.js through React Three Fiber and `@react-
 | Folder | Holds |
 |---|---|
 | `src/lib` | Session rules, settings and the list of worlds. No React and no Three.js, enforced by lint, so it is quick to test and could move to another 3D tool |
-| `src/scenes` | One folder per world, shared by the preview and VR |
+| `src/scenes` | One folder per world, shared by the preview and VR. `trail.tsx` handles travel, `creatures.tsx` the animals and aliens |
 | `src/xr` | VR support, entry and exit, and the in-VR tray |
 | `src/app` | The page: lobby, notice, session controls, finish |
 | `src/audio` | Environmental sound, made in code |
@@ -53,10 +53,11 @@ World, length, motion and sound settings are saved in the browser. The intention
 
 | Check | Result |
 |---|---|
-| Types, lint, 18 unit tests, build | Pass |
+| Types, lint, 20 unit tests, build | Pass |
 | All three worlds in a desktop browser | Pass, by eye |
 | VR in an emulated Quest 2: enter, pause, resume, change motion and volume, interrupt, end, enter again | Pass |
-| A real Quest: comfort, depth, frame rate, text size | **Not verified** |
+| Drawing load with the tray closed, one eye | About 105 draws and 260,000 triangles at most |
+| A real Quest: comfort (above all, of travelling), depth, frame rate, text size | **Not verified** |
 | Screen reader pass, phones, sound by ear | **Not verified** |
 
 ## Assets

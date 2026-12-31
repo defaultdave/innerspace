@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { READY, presenceOf, reduceSession, remainingLabel, type SessionEvent, type SessionState } from './session'
+import { READY, paceOf, presenceOf, reduceSession, remainingLabel, type SessionEvent, type SessionState } from './session'
 
 const start: SessionEvent = { type: 'started', mode: 'preview', durationMs: 10_000, at: 100 }
 const run = (...events: SessionEvent[]): SessionState => events.reduce(reduceSession, READY)
@@ -29,6 +29,12 @@ describe('session', () => {
       last = presenceOf(s)
     }
     expect(s.phase).toBe('finished')
+  })
+
+  it('travels only while active, and is at rest at both ends', () => {
+    const at = (ms: number): SessionState => run({ ...start, durationMs: 180_000, at: 0 }, { type: 'ticked', at: ms })
+    expect([0, 60_000, 180_000].map((ms) => paceOf(at(ms)))).toEqual([0, 1, 0])
+    expect(paceOf(reduceSession(at(60_000), { type: 'paused', reason: 'user', at: 60_000 }))).toBe(0)
   })
 
   it('shows whole minutes and seconds', () => {

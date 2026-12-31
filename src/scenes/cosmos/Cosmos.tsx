@@ -1,8 +1,10 @@
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
-import { BufferAttribute, BufferGeometry, Color, SphereGeometry, type Group, type Mesh } from 'three'
+import { BufferAttribute, BufferGeometry, Color, OctahedronGeometry, SphereGeometry, type Group, type Mesh } from 'three'
 import type { WorldProps } from '../contract'
-import { cloudTexture, ground, layered, mix, noise, paint, seeded, shape, skyDome, smooth, spotTexture, useResource } from '../shared'
+import { cloudTexture, layered, mix, noise, paint, seeded, shape, skyDome, smooth, spotTexture, useResource } from '../shared'
+import { Ground, Moving, Plants, makeLand, makeRibbon, type Planting, type Trail } from '../trail'
+import { Aliens } from './Aliens'
 
 const c = (hex: string): Color => new Color(hex)
 const NIGHT = c('#0f1029'), INDIGO = c('#24214d'), DUSK = c('#454072'), VIOLET = c('#7560a3'), TEAL = c('#3f7f8a'), ROSE = c('#94718f')
@@ -33,22 +35,33 @@ const makeStars = (seed: number, count: number, near: number, far: number) => ()
   return g
 }
 
-const makePlanet = (): BufferGeometry => paint(new SphereGeometry(13, 96, 64), (x, y, z, out) => {
+const makePlanet = (): BufferGeometry => paint(new SphereGeometry(13, 64, 44), (x, y, z, out) => {
   const wave = (noise(x * 0.12, y * 0.2, z * 0.12) - 0.5) * 2.4
   const bands = 0.5 + 0.5 * Math.sin((y + wave) * 0.85)
   out.copy(IVORY).lerp(SHADE, smooth(bands * 1.1 - 0.25) * 0.75).lerp(MAUVE, smooth(layered(x * 0.1 + 5, y * 0.5, z * 0.1) * 2 - 0.95) * 0.55)
 })
 
-const makePlain = (): BufferGeometry => {
-  const g = ground(260, (x, z) => { const d = Math.hypot(x, z); return (layered(x * 0.035 + 8, z * 0.035 + 3) - 0.42) * 9 * smooth((d - 9) / 60) })
-  return paint(g, (x, y, z, out) => { out.copy(NEAR).lerp(FAR, smooth((Math.hypot(x, z) - 14) / 190)).multiplyScalar(0.9 + 0.05 * y) })
+/** Ten minutes of drifting, plus everything in sight beyond it. */
+const DRIFT = 500, LENGTH = DRIFT + 270
+const trailX = (z: number): number => Math.sin(-z * 0.042 + 0.2) * mix(0.4, 5, smooth(-z / 60)) + Math.sin(-z * 0.013) * 6 * smooth((-z - 50) / 120)
+const trail: Trail = {
+  speed: 0.8,
+  x: trailX,
+  height: (x, z) => 2.2 * (Math.cos(z * 0.024) - 1) * smooth((-z - 10) / 60) + (layered(x * 0.035 + 8, z * 0.035 + 3) - 0.42) * 9 * smooth((Math.abs(x - trailX(z)) - 7) / 55),
 }
+const makePlain = () => makeLand(trail, LENGTH, (x, z, out) => { out.copy(NEAR).lerp(FAR, smooth((Math.abs(x - trailX(z)) - 5) / 110)) })
+const makeWay = () => makeRibbon(trail, LENGTH, 0.8)
 
-const makeStone = (): BufferGeometry => shape(new SphereGeometry(1, 64, 44), (x, y, z) => {
+const makeStone = (): BufferGeometry => shape(new SphereGeometry(1, 14, 10), (x, y, z) => {
   const k = 0.82 + 0.36 * layered(x * 0.9 + 4, y * 0.9 + 4, z * 0.9 + 4, 2)
   return [x * k, y * k * 0.55, z * k]
 })
-const STONES = [[-2.6, -4.2, 0.42, 0.3], [-3.5, -4.9, 0.24, 1.9], [3.3, -5.4, 0.5, 2.2], [4.3, -5.0, 0.22, 0.7], [-7.5, -9, 0.85, 1.1], [8.6, -11, 1.1, 2.9], [1.6, -13, 0.6, 0.2], [-5.4, -17, 1.3, 2.4]] as const
+const makeCrystal = () => { const g = new OctahedronGeometry(1); g.scale(0.26, 1, 0.26); return g }
+const makeBead = () => new SphereGeometry(1, 6, 5)
+const STONES: Planting = { seed: 51, count: 16, near: 5.5, far: 60, sizes: [0.25, 1.9], tints: ['#5f6c98', '#56628f', '#6c749f'] }
+const CRYSTALS: Planting = { seed: 52, count: 12, near: 6, far: 34, sizes: [0.4, 1.7], tints: ['#8fd3d0', '#b9a4ea', '#e9b7cb', '#a9c4f0'] }
+const ADRIFT: Planting = { seed: 53, count: 7, near: 6, far: 30, sizes: [0.25, 0.8], tints: ['#7a84b0', '#8a7fae'] }
+const BEADS: Planting = { seed: 54, count: 46, near: 0.95, far: 1.25, sizes: [0.025, 0.05], tints: ['#d9f2ea', '#f7ecd9', '#d8ccff'] }
 
 const CLOUDS = [
   { at: [-62, 34, -96], size: [120, 52], tilt: 0.24, color: '#8a75b8', opacity: 0.32 },
@@ -62,7 +75,8 @@ const cloud = () => cloudTexture(3), glow = () => spotTexture(0.12), star = () =
 const nearStars = makeStars(5, 130, 90, 170), midStars = makeStars(6, 520, 180, 330), farStars = makeStars(7, 1500, 380, 600)
 
 export default function Cosmos({ clock }: WorldProps) {
-  const sky = useResource(makeSky), planet = useResource(makePlanet), plain = useResource(makePlain), stone = useResource(makeStone)
+  const sky = useResource(makeSky), planet = useResource(makePlanet), plain = useResource(makePlain), way = useResource(makeWay)
+  const stone = useResource(makeStone), crystal = useResource(makeCrystal), bead = useResource(makeBead)
   const near = useResource(nearStars), mid = useResource(midStars), far = useResource(farStars)
   const cloudMap = useResource(cloud), glowMap = useResource(glow), starMap = useResource(star)
   const body = useRef<Mesh>(null), clouds = useRef<Group>(null), moon = useRef<Group>(null)
@@ -74,6 +88,7 @@ export default function Cosmos({ clock }: WorldProps) {
     clouds.current?.children.forEach((m, i) => { m.position.x = (CLOUDS[i]?.at[0] ?? 0) + Math.sin(t * 0.02 + i * 2) * 2.5 })
   })
 
+  const along = { clock, trail, length: DRIFT + 160 }
   return (
     <>
       <hemisphereLight args={['#b3a8de', '#837cb4', 2]} />
@@ -94,11 +109,16 @@ export default function Cosmos({ clock }: WorldProps) {
         <sprite scale={62} position={[4, 5, -14]} renderOrder={-4}><spriteMaterial map={glowMap} color="#d9c6d2" opacity={0.34} transparent depthWrite={false} /></sprite>
         <group rotation={[0.18, 0, -0.16]}><mesh ref={body} geometry={planet}><meshLambertMaterial vertexColors dithering /></mesh></group>
       </group>
-      <group ref={moon}><mesh position={[-1.5, 23, -43]}><sphereGeometry args={[1.5, 40, 28]} /><meshLambertMaterial color="#a8cbc9" /></mesh></group>
-      <mesh geometry={plain}><meshLambertMaterial vertexColors dithering /></mesh>
-      {STONES.map(([x, z, s, r], i) => (
-        <mesh key={i} geometry={stone} position={[x, 0.2 * s, z]} scale={s} rotation={[0, r, 0]}><meshLambertMaterial color="#5f6c98" /></mesh>
-      ))}
+      <group ref={moon}><mesh position={[-1.5, 23, -43]}><sphereGeometry args={[1.5, 28, 20]} /><meshLambertMaterial color="#a8cbc9" /></mesh></group>
+      <Moving clock={clock} trail={trail}>
+        <Ground clock={clock} trail={trail} land={plain} reach={270} />
+        <mesh geometry={way}><meshLambertMaterial color="#5a6494" side={2} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} /></mesh>
+        <Plants {...along} planting={BEADS} geometry={bead} lift={1.4} reach={70} glow />
+        <Plants {...along} planting={STONES} geometry={stone} lift={0.2} reach={150} />
+        <Plants {...along} planting={CRYSTALS} geometry={crystal} lift={0.55} lean={0.1} reach={120} />
+        <Plants {...along} planting={ADRIFT} geometry={stone} lift={7} lean={0.3} reach={120} />
+        <Aliens clock={clock} trail={trail} length={DRIFT + 50} />
+      </Moving>
     </>
   )
 }

@@ -10,7 +10,7 @@
 .world input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .arch { width: 100%; height: clamp(240px, 46vh, 460px); overflow: hidden; border-radius: 240px 240px 0 0; opacity: 0.72; transition: opacity 0.4s; }
 .arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.arch[data-world='cosmos'] img { object-position: 71% 50%; }
+.arch[data-world='cosmos'] img { object-position: 52% 50%; }
 .arch[data-world='abstract'] img { object-position: 6% 50%; }
 .world:hover .arch { opacity: 0.9; }
 .world:has(:checked) .arch { opacity: 1; box-shadow: 0 0 0 4px var(--ground), 0 0 0 7px var(--accent); }

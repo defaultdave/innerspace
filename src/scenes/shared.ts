@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react'
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 import { BufferAttribute, BufferGeometry, CanvasTexture, Color, SphereGeometry, SRGBColorSpace } from 'three'
 
 /** Builds a GPU resource once and frees it when its owner unmounts. */
@@ -54,19 +55,22 @@ export function paint(geometry: BufferGeometry, colorAt: (x: number, y: number, 
   return geometry
 }
 
-/** Moves every vertex. */
+/** Moves every vertex. Joins the edges where a ball closes on itself, so the light has no seam there. */
 export function shape(geometry: BufferGeometry, move: (x: number, y: number, z: number) => readonly [number, number, number]): BufferGeometry {
-  const p = geometry.getAttribute('position')
+  geometry.deleteAttribute('uv')
+  geometry.deleteAttribute('normal')
+  const joined = mergeVertices(geometry)
+  geometry.dispose()
+  const p = joined.getAttribute('position')
   for (let i = 0; i < p.count; i++) p.setXYZ(i, ...move(p.getX(i), p.getY(i), p.getZ(i)))
-  p.needsUpdate = true
-  geometry.computeVertexNormals()
-  return geometry
+  joined.computeVertexNormals()
+  return joined
 }
 
 /** The inside of a very large painted sphere. Directions are unit length. */
 export function skyDome(colorAt: (x: number, y: number, z: number, out: Color) => void): BufferGeometry {
   const r = 700
-  return paint(new SphereGeometry(r, 128, 80), (x, y, z, c) => colorAt(x / r, y / r, z / r, c))
+  return paint(new SphereGeometry(r, 80, 48), (x, y, z, c) => colorAt(x / r, y / r, z / r, c))
 }
 
 /** A round piece of ground, finer near the person and coarser far away. */

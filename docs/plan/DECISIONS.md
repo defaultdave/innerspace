@@ -20,3 +20,5 @@ Append only. Newest at the bottom.
 | 2026-12-31 | Design signed off: lobby B and the low tray | Dave | |
 | 2026-12-31 | No GitHub issues. Build a working demo straight away | Dave | "Just go for it" |
 | 2026-12-31 | The in-VR tray is hand-made from flat panels, not a UI library | Built during the demo | Few controls, no extra dependency |
+| 2026-12-31 | The Cosmos and the Happy Path carry the person along a trail, past animals and aliens | Dave | Overrides the spec's rule against automatic travel for these two worlds |
+| 2026-12-31 | Travel is a third motion setting and the default. Gentle and Still stay in place, and a system request for reduced motion starts on Still | Built with the change, can be reversed | Steady movement can make some people queasy in VR, so it has to be easy to turn off |

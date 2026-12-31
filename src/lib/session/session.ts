@@ -69,6 +69,12 @@ export function presenceOf(s: SessionState): number {
   return Math.min(arrive, settle)
 }
 
+/** How fast to travel, 0 to 1: gathering speed at the start and coming to rest before the end. */
+export function paceOf(s: SessionState): number {
+  if (s.phase !== 'active') return 0
+  return Math.min(smooth(s.elapsedMs / ARRIVE_MS), smooth((s.durationMs - s.elapsedMs) / SETTLE_MS))
+}
+
 export function remainingLabel(s: SessionState): string {
   const seconds = Math.ceil((s.durationMs - s.elapsedMs) / 1000)
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
