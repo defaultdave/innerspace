@@ -1,0 +1,308 @@
+{
+  "project": "InnerSpace",
+  "recorded": "2026-12-31",
+  "appetite_weeks": 0.4,
+  "first_milestone": {
+    "title": "Lobby, The Cosmos, a timed session and exit, in preview and on the Quest 2",
+    "units": [
+      "vr-session"
+    ]
+  },
+  "assumptions": {
+    "join_buffer": 0.05,
+    "round_days": 0.1,
+    "owner_hours_per_week": 30,
+    "focus_hours_per_day": 6,
+    "calibrated": null
+  },
+  "reference_class": [
+    {
+      "name": "davidfleming.me portfolio, Nov 2026: the 18 units with a recorded actual",
+      "units": 18,
+      "days": 3.8
+    },
+    {
+      "name": "Ramble demo marketplace, Oct to Nov 2026: 36 units with a recorded actual",
+      "units": 36,
+      "days": 19.65
+    }
+  ],
+  "units": [
+    {
+      "id": "preflight",
+      "title": "GitHub repo, static host, Node 24, Quest 2 in developer mode",
+      "capability": "Setup",
+      "kind": "preflight",
+      "depends_on": [],
+      "complexity": 1,
+      "uncertainty": 2,
+      "estimate": {
+        "o": 0.1,
+        "m": 0.15,
+        "p": 0.3
+      }
+    },
+    {
+      "id": "design",
+      "title": "Claude Design artifact: lobby, notice, in-VR panel and the look of each world",
+      "capability": "Design",
+      "kind": "build",
+      "depends_on": [],
+      "complexity": 2,
+      "uncertainty": 2,
+      "estimate": {
+        "o": 0.15,
+        "m": 0.3,
+        "p": 0.6
+      },
+      "human_only": true,
+      "notes": "Dave signs off. The portfolio design unit took 0.2 days against 1.5 expected."
+    },
+    {
+      "id": "scaffold",
+      "title": "Vite app with typecheck, lint, tests, build and CI, plus the world contract and a placeholder world",
+      "capability": "Setup",
+      "kind": "build",
+      "depends_on": [
+        "preflight"
+      ],
+      "complexity": 1,
+      "uncertainty": 2,
+      "estimate": {
+        "o": 0.1,
+        "m": 0.15,
+        "p": 0.25
+      },
+      "notes": "Raised from 0.1 likely on 2026-12-31: the world contract moved here so the lobby and The Cosmos can be built side by side."
+    },
+    {
+      "id": "xr-spike",
+      "title": "On the Quest 2: enter VR, press a panel button, interrupt, exit, read the frame rate",
+      "capability": "VR",
+      "kind": "spike",
+      "depends_on": [
+        "preflight"
+      ],
+      "complexity": 2,
+      "uncertainty": 3,
+      "estimate": {
+        "o": 0.1,
+        "m": 0.2,
+        "p": 0.5
+      },
+      "notes": "Throwaway code. Answers design questions 1 to 3."
+    },
+    {
+      "id": "session-core",
+      "title": "Session phases, clock and settings types, tested with a fake clock",
+      "capability": "Session",
+      "kind": "build",
+      "depends_on": [
+        "scaffold"
+      ],
+      "complexity": 2,
+      "uncertainty": 1,
+      "rounds": {
+        "o": 1,
+        "m": 1,
+        "p": 2
+      },
+      "owner_minutes": 10
+    },
+    {
+      "id": "lobby",
+      "title": "Choose a world, duration and motion, accept the notice, start the preview, pause and end",
+      "capability": "Lobby",
+      "kind": "build",
+      "depends_on": [
+        "design",
+        "session-core"
+      ],
+      "complexity": 2,
+      "uncertainty": 1,
+      "rounds": {
+        "o": 1,
+        "m": 2,
+        "p": 4
+      },
+      "owner_minutes": 30
+    },
+    {
+      "id": "world-cosmos",
+      "title": "The Cosmos, with look-around controls in the preview",
+      "capability": "Worlds",
+      "kind": "build",
+      "depends_on": [
+        "design",
+        "scaffold",
+        "xr-spike"
+      ],
+      "complexity": 3,
+      "uncertainty": 2,
+      "estimate": {
+        "o": 0.15,
+        "m": 0.3,
+        "p": 0.6
+      },
+      "notes": "Dave judges the look on the headset."
+    },
+    {
+      "id": "vr-session",
+      "title": "Enter VR, in-world panel, interruption, end and return to the lobby",
+      "capability": "VR",
+      "kind": "build",
+      "depends_on": [
+        "xr-spike",
+        "lobby",
+        "world-cosmos"
+      ],
+      "complexity": 3,
+      "uncertainty": 2,
+      "estimate": {
+        "o": 0.15,
+        "m": 0.3,
+        "p": 0.7
+      },
+      "notes": "Closes the first milestone."
+    },
+    {
+      "id": "world-abstract",
+      "title": "The Abstract",
+      "capability": "Worlds",
+      "kind": "build",
+      "depends_on": [
+        "world-cosmos"
+      ],
+      "complexity": 2,
+      "uncertainty": 1,
+      "rounds": {
+        "o": 1,
+        "m": 2,
+        "p": 4
+      },
+      "owner_minutes": 30
+    },
+    {
+      "id": "world-path",
+      "title": "Choose the Happy Path",
+      "capability": "Worlds",
+      "kind": "build",
+      "depends_on": [
+        "world-cosmos"
+      ],
+      "complexity": 2,
+      "uncertainty": 1,
+      "rounds": {
+        "o": 1,
+        "m": 2,
+        "p": 5
+      },
+      "owner_minutes": 30
+    },
+    {
+      "id": "audio",
+      "title": "Optional environmental sound with volume and mute, on the page and in VR",
+      "capability": "Session",
+      "kind": "build",
+      "depends_on": [
+        "lobby"
+      ],
+      "complexity": 2,
+      "uncertainty": 1,
+      "rounds": {
+        "o": 1,
+        "m": 2,
+        "p": 3
+      },
+      "owner_minutes": 20,
+      "notes": "Mute and volume state live in session-core and both control panels write to it, so sound does not wait for vr-session. By the scope decision of 2026-12-31 it starts after the milestone all the same."
+    },
+    {
+      "id": "settings-intention",
+      "title": "Settings saved across reloads, reset, and the unsaved intention field",
+      "capability": "Lobby",
+      "kind": "build",
+      "depends_on": [
+        "lobby"
+      ],
+      "complexity": 1,
+      "uncertainty": 1,
+      "rounds": {
+        "o": 1,
+        "m": 1,
+        "p": 2
+      },
+      "owner_minutes": 10
+    },
+    {
+      "id": "reflection",
+      "title": "Optional check-in with copy and skip",
+      "capability": "Reflection",
+      "kind": "build",
+      "depends_on": [
+        "lobby"
+      ],
+      "complexity": 1,
+      "uncertainty": 1,
+      "rounds": {
+        "o": 1,
+        "m": 1,
+        "p": 2
+      },
+      "owner_minutes": 10
+    },
+    {
+      "id": "qa-pass",
+      "title": "Acceptance criteria and the manual Quest checklist, with fixes",
+      "capability": "Release",
+      "kind": "qa",
+      "depends_on": [
+        "vr-session",
+        "world-abstract",
+        "world-path",
+        "audio",
+        "settings-intention",
+        "reflection"
+      ],
+      "complexity": 2,
+      "uncertainty": 2,
+      "estimate": {
+        "o": 0.1,
+        "m": 0.25,
+        "p": 0.5
+      }
+    },
+    {
+      "id": "launch",
+      "title": "Public HTTPS URL opened from the headset",
+      "capability": "Release",
+      "kind": "launch",
+      "depends_on": [
+        "qa-pass"
+      ],
+      "complexity": 1,
+      "uncertainty": 2,
+      "estimate": {
+        "o": 0.05,
+        "m": 0.05,
+        "p": 0.15
+      }
+    },
+    {
+      "id": "tail",
+      "title": "README, spike code removed, checklist completed, web-or-native decision",
+      "capability": "Release",
+      "kind": "tail",
+      "depends_on": [
+        "launch"
+      ],
+      "complexity": 1,
+      "uncertainty": 1,
+      "estimate": {
+        "o": 0.05,
+        "m": 0.1,
+        "p": 0.2
+      }
+    }
+  ]
+}

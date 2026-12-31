@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+.claude/agent-memory-local/
+.claude/settings.local.json
+.claude/worktrees/
+.claude/units-ledger.tsv
+.team-verdicts/
+.senior-scope.md
+.vercel/
